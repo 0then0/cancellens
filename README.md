@@ -156,6 +156,14 @@ bounded shield, for example `with anyio.fail_after(0.1, shield=True): ...`.
 The [synthetic examples](examples/anyio_cleanup.py) compare resource reuse and terminal
 callback events with and without shielding under both cancellation modes.
 
+The temporary directory example checks that `TemporaryDirectory.cleanup()` in `finally`
+removes the directory before teardown on normal return and on scope cancellation.
+Run it from the checkout with AnyIO 4.16.0 from `uv.lock`:
+
+```sh
+uv run --isolated --locked --extra anyio --no-dev python examples/anyio_tempdir.py
+```
+
 Reports distinguish reaching a target, matching its prefix, calling the scope's
 `cancel()`, observing a cancellation exception, scope suppression, and operation
 completion. Confirmed delivery requires both an observed cancellation exception and
